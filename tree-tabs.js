@@ -931,6 +931,12 @@
       });
       listen(window, ["SSWindowStateReady"], schedule);
 
+      // A back/forward cache restore can replace the media controller without
+      // firing TabRemotenessChange, which normally reconnects the speaker button.
+      listen(gBrowser, ["XULFrameLoaderCreated"], ({ target }) => {
+        gBrowser.getTabForBrowser(target)?.registerAudibleChangeHandler?.();
+      });
+
       window.windowUtils.loadSheetUsingURIString(
         STYLE, window.windowUtils.AUTHOR_SHEET
       );
